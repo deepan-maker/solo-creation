@@ -1,0 +1,502 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SOLO CREATION</title><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f5f5f5;color:#171717}
+header{background:#111;color:white;text-align:center;padding:30px 10px}
+header h1{letter-spacing:5px;font-size:30px}
+header p{margin-top:15px;color:#ddd}
+nav{background:#222;display:flex;justify-content:center;gap:25px;padding:17px;position:sticky;top:0;z-index:10;flex-wrap:wrap}
+nav button{background:none;border:none;color:white;font-size:15px;font-weight:bold;cursor:pointer}
+.hero{background:linear-gradient(120deg,#111,#444);color:white;text-align:center;padding:90px 15px}
+.hero h2{font-size:38px;margin-bottom:20px}
+button{cursor:pointer}
+.btn{background:#111;color:white;border:none;padding:14px 22px;border-radius:7px;margin-top:20px;font-size:16px}
+.section{padding:35px 20px}
+.section h2{margin-bottom:25px;font-size:27px}
+.collections,.products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.collection{background:white;padding:30px 10px;text-align:center;border-radius:15px;font-size:19px;font-weight:bold;box-shadow:0 3px 12px #ddd;cursor:pointer}
+.collection:hover{background:#eee}
+.card{background:white;padding:12px;border-radius:17px;text-align:center;box-shadow:0 4px 15px #ddd}
+.card img{width:100%;height:180px;object-fit:cover;border-radius:10px;cursor:pointer}
+.card h3{margin:15px 0;font-size:20px;cursor:pointer}
+.card p{margin:10px}
+.price{color:#c66b16;font-weight:bold;font-size:21px}
+.card button{width:100%;padding:13px;margin-top:8px;border:0;border-radius:7px;background:#111;color:white}
+.page{display:none}
+.page.active{display:block}
+input,textarea,select{width:100%;padding:14px;margin:8px 0;border:1px solid #ccc;border-radius:8px;font-size:16px}
+.formbox{background:white;padding:22px;border-radius:15px;max-width:600px;margin:auto}
+footer{background:#111;color:white;text-align:center;padding:45px 10px;margin-top:35px}
+footer h2{font-size:28px;margin-bottom:20px}
+.admin{background:#fff;padding:20px;border-radius:12px;max-width:600px;margin:auto}
+.cartitem{background:white;padding:20px;margin:15px 0;border-radius:12px}
+.total{font-size:25px;font-weight:bold;margin:20px 0}
+
+/* PRODUCT DETAILS PAGE */
+.detailbox{background:white;max-width:650px;margin:auto;padding:20px;border-radius:15px;box-shadow:0 4px 15px #ddd}
+.detailbox img{width:100%;max-height:420px;object-fit:contain;border-radius:12px}
+.detailbox h2{margin:20px 0}
+.detailbox p{margin:14px 0;font-size:17px;line-height:1.5}
+.detailbox button{width:100%;padding:15px;border:0;border-radius:8px;background:#111;color:white;font-size:16px;margin-top:10px}
+.backbtn{background:#555;color:white;border:0;padding:12px 18px;border-radius:7px;margin-bottom:20px}
+@media(max-width:480px){
+nav{gap:12px;padding:14px 5px}
+nav button{font-size:13px}
+.hero h2{font-size:30px}
+.section{padding:25px 12px}
+.card img{height:145px}
+}
+</style></head><body><header>
+<h1>SOLO CREATION</h1>
+<p>POSTERS • STICKERS • CREATIVE COMBOS</p>
+</header><nav>
+<button onclick="showPage('home')">HOME</button>
+<button onclick="showPage('shop')">SHOP</button>
+<button onclick="showPage('cart')">CART 🛒 <span id="count">0</span></button>
+<button onclick="showPage('checkout')">CHECKOUT</button>
+<button onclick="showPage('admin')">ADMIN</button>
+</nav><!-- HOME --><div id="home" class="page active"><div class="hero">
+<h2>Make Your Walls Beautiful</h2>
+<p>Discover Amazing Posters & Stickers</p>
+<button class="btn" onclick="showPage('shop')">SHOP NOW</button>
+</div><div class="section">
+<h2>Welcome to SOLO CREATION</h2>
+<p>Creative posters, stickers and exclusive combos.</p><h2 style="margin-top:35px">Our Collections</h2><div class="collections">
+<div class="collection" onclick="category('Wall Posters')">
+🖼️<br><br>Wall Posters
+</div><div class="collection" onclick="category('Stickers')">
+✨<br><br>Stickers
+</div><div class="collection" onclick="category('Combo Offers')">
+🎁<br><br>Combo Offers
+</div>
+</div>
+</div>
+</div><!-- SHOP --><div id="shop" class="page">
+<div class="section">
+<h2 id="shopTitle">Our Products</h2>
+<div class="products" id="productList"></div>
+</div>
+</div><!-- PRODUCT DETAILS --><div id="details" class="page">
+<div class="section">
+<button class="backbtn" onclick="showPage('shop')">← BACK TO SHOP</button>
+<div id="productDetails"></div>
+</div>
+</div><!-- CART --><div id="cart" class="page">
+<div class="section">
+<h2>Shopping Cart 🛒</h2>
+<div id="cartItems"></div>
+<div class="total" id="total">Total: ₹0</div>
+<button class="btn" onclick="showPage('checkout')">PROCEED TO CHECKOUT</button>
+</div>
+</div><!-- CHECKOUT --><div id="checkout" class="page">
+<div class="section">
+<h2>Checkout</h2><div class="formbox">
+<h2>Delivery Address</h2><input id="customer" placeholder="Full Name">
+<input id="mobile" placeholder="Mobile Number" type="tel">
+<textarea id="address" placeholder="Full Address"></textarea>
+<input id="city" placeholder="City / District">
+<input id="pin" placeholder="PIN Code"><h2 style="margin-top:20px">Payment Method</h2><select id="payment">
+<option>Cash on Delivery</option>
+<option>Demo Payment (Not Active)</option>
+</select><button class="btn" onclick="placeOrder()">PLACE ORDER</button>
+
+</div>
+</div>
+</div><!-- ADMIN --><div id="admin" class="page">
+<div class="section">
+<h2>Admin Product Editor ⚙️</h2><div class="admin"><h3>Customer Orders 📦</h3>
+<div id="orderList"></div><hr style="margin:25px 0"><h3>Add / Edit Product</h3><input id="pname" placeholder="Product Name"><select id="pcat">
+<option>Wall Posters</option>
+<option>Stickers</option>
+<option>Combo Offers</option>
+</select><input id="pprice" type="number" placeholder="Product Price">
+<input id="psize" placeholder="Product Size"><textarea id="pdesc" placeholder="Product Description"></textarea><label>Upload Product Photo</label>
+<input id="pimage" type="file" accept="image/*">
+
+<button class="btn" onclick="saveProduct()">SAVE PRODUCT</button>
+
+<hr style="margin:25px 0"><h3>Manage Products</h3>
+<div id="manageProducts"></div></div>
+</div>
+</div><footer>
+<h2>SOLO CREATION</h2>
+<p>Make Your Space Creative.</p>
+<br>
+<p>© 2026 SOLO CREATION</p>
+</footer><script>
+
+let products=JSON.parse(localStorage.getItem("soloProducts")) || [
+{
+id:1,
+name:"Anime Wall Poster",
+category:"Wall Posters",
+price:99,
+size:"A4",
+desc:"Creative Anime Poster",
+image:"https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?w=500"
+},
+{
+id:2,
+name:"Nature Wall Poster",
+category:"Wall Posters",
+price:149,
+size:"A4",
+desc:"Beautiful Nature Poster",
+image:"https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=500"
+},
+{
+id:3,
+name:"Creative Sticker Pack",
+category:"Stickers",
+price:49,
+size:"Mixed",
+desc:"Creative Sticker Collection",
+image:"https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=500"
+},
+{
+id:4,
+name:"Poster + Sticker Combo",
+category:"Combo Offers",
+price:199,
+size:"Combo",
+desc:"Exclusive Combo Offer",
+image:"https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?w=500"
+}
+];
+
+let cart=JSON.parse(localStorage.getItem("soloCart")) || [];
+let orders=JSON.parse(localStorage.getItem("soloOrders")) || [];
+
+function saveData(){
+localStorage.setItem("soloProducts",JSON.stringify(products));
+localStorage.setItem("soloCart",JSON.stringify(cart));
+localStorage.setItem("soloOrders",JSON.stringify(orders));
+}
+
+function showPage(id){
+document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+document.getElementById(id).classList.add("active");
+
+if(id==="shop") renderProducts();
+if(id==="cart") renderCart();
+
+if(id==="admin"){
+renderManage();
+renderOrders();
+}
+
+window.scrollTo(0,0);
+}
+
+function category(cat){
+showPage("shop");
+document.getElementById("shopTitle").innerText=cat;
+renderProducts(cat);
+}
+
+/* DISPLAY PRODUCTS */
+
+function renderProducts(cat){
+let list=document.getElementById("productList");
+let data=cat?products.filter(p=>p.category===cat):products;
+
+list.innerHTML="";
+
+if(data.length===0){
+list.innerHTML="<p>No products available in this category.</p>";
+return;
+}
+
+data.forEach(p=>{
+list.innerHTML+=`
+<div class="card">
+<img src="${p.image}" alt="${p.name}" onclick="openDetails(${p.id})">
+<h3 onclick="openDetails(${p.id})">${p.name}</h3>
+<p>${p.size}</p>
+<p>${p.category}</p>
+<p class="price">₹${p.price}</p>
+<button onclick="buyNow(${p.id})">BUY NOW</button>
+<button onclick="addCart(${p.id})">ADD TO CART</button>
+</div>`;
+});
+}
+
+/* OPEN PRODUCT DETAILS */
+
+function openDetails(id){
+let p=products.find(x=>x.id===id);
+if(!p)return;
+
+let box=document.getElementById("productDetails");
+
+box.innerHTML=`
+<div class="detailbox">
+<img src="${p.image}" alt="${p.name}">
+<h2>${p.name}</h2>
+<p class="price">₹${p.price}</p>
+<p><b>Size:</b> ${p.size || "Not specified"}</p>
+<p><b>Category:</b> ${p.category}</p>
+<p><b>Description:</b> ${p.desc || "No description available."}</p>
+<button onclick="addCart(${p.id});showPage('cart')">ADD TO CART</button>
+<button onclick="buyNow(${p.id})">BUY NOW</button>
+</div>
+`;
+
+showPage("details");
+}
+
+/* CART */
+
+function addCart(id){
+let p=products.find(x=>x.id===id);
+if(!p)return;
+cart.push(p);
+saveData();
+updateCount();
+alert("Product added to cart!");
+}
+
+function buyNow(id){
+let p=products.find(x=>x.id===id);
+if(!p)return;
+cart.push(p);
+saveData();
+updateCount();
+showPage("checkout");
+}
+
+function updateCount(){
+document.getElementById("count").innerText=cart.length;
+}
+
+function renderCart(){
+let box=document.getElementById("cartItems");
+box.innerHTML="";
+let total=0;
+
+cart.forEach((p,i)=>{
+total+=Number(p.price);
+box.innerHTML+=`
+<div class="cartitem">
+<h3>${p.name}</h3>
+<p>₹${p.price}</p>
+<button class="btn" onclick="removeCart(${i})">REMOVE</button>
+</div>`;
+});
+
+document.getElementById("total").innerText="Total: ₹"+total;
+}
+
+function removeCart(i){
+cart.splice(i,1);
+saveData();
+renderCart();
+updateCount();
+}
+
+/* SAVE PRODUCT */
+
+async function saveProduct(){
+let name=document.getElementById("pname").value;
+let price=document.getElementById("pprice").value;
+let category=document.getElementById("pcat").value;
+let size=document.getElementById("psize").value;
+let desc=document.getElementById("pdesc").value;
+let file=document.getElementById("pimage").files[0];
+
+if(!name || !price){
+alert("Enter product name and price");
+return;
+}
+
+let image="";
+
+if(file){
+image=await new Promise(resolve=>{
+let reader=new FileReader();
+reader.onload=()=>resolve(reader.result);
+reader.readAsDataURL(file);
+});
+}else{
+image="https://placehold.co/500x500?text=Product";
+}
+
+products.push({
+id:Date.now(),
+name,
+price:Number(price),
+category,
+size,
+desc,
+image
+});
+
+saveData();
+
+alert("Product Saved Successfully!");
+
+document.getElementById("pname").value="";
+document.getElementById("pprice").value="";
+document.getElementById("psize").value="";
+document.getElementById("pdesc").value="";
+document.getElementById("pimage").value="";
+
+renderManage();
+}
+
+function renderManage(){
+let box=document.getElementById("manageProducts");
+box.innerHTML="";
+
+products.forEach(p=>{
+box.innerHTML+=`
+<div class="cartitem">
+<img src="${p.image}" style="width:80px;height:80px;object-fit:cover">
+<h3>${p.name}</h3>
+<p>₹${p.price}</p>
+<button class="btn" onclick="deleteProduct(${p.id})">DELETE</button>
+</div>`;
+});
+}
+
+function deleteProduct(id){
+if(confirm("Delete this product?")){
+products=products.filter(p=>p.id!==id);
+saveData();
+renderManage();
+}
+}
+
+/* PLACE ORDER */
+
+function placeOrder(){
+
+let name=document.getElementById("customer").value;
+let mobile=document.getElementById("mobile").value;
+let address=document.getElementById("address").value;
+let city=document.getElementById("city").value;
+let pin=document.getElementById("pin").value;
+let payment=document.getElementById("payment").value;
+
+if(cart.length===0){
+alert("Your cart is empty!");
+showPage("shop");
+return;
+}
+
+if(!name||!mobile||!address||!city||!pin){
+alert("Please fill all delivery details");
+return;
+}
+
+if(payment!=="Cash on Delivery"){
+alert("Online payment is not connected yet.");
+return;
+}
+
+let total=cart.reduce((sum,p)=>sum+Number(p.price),0);
+
+let newOrder={
+id:"SC"+Date.now(),
+customer:name,
+mobile:mobile,
+address:address,
+city:city,
+pin:pin,
+payment:payment,
+items:cart.map(p=>({
+name:p.name,
+price:Number(p.price),
+size:p.size,
+category:p.category
+})),
+total:total,
+date:new Date().toLocaleString(),
+status:"New Order"
+};
+
+orders.unshift(newOrder);
+saveData();
+
+cart=[];
+saveData();
+updateCount();
+
+alert("Order placed successfully!");
+
+document.getElementById("customer").value="";
+document.getElementById("mobile").value="";
+document.getElementById("address").value="";
+document.getElementById("city").value="";
+document.getElementById("pin").value="";
+
+showPage("home");
+}
+
+/* ADMIN ORDERS */
+
+function renderOrders(){
+
+let box=document.getElementById("orderList");
+box.innerHTML="";
+
+if(orders.length===0){
+box.innerHTML="<p style='margin-top:15px'>No orders received yet.</p>";
+return;
+}
+
+orders.forEach((o,i)=>{
+
+let itemText=o.items.map(p=>
+`<p>${p.name} - ₹${p.price} (${p.size || ""})</p>`
+).join("");
+
+box.innerHTML+=`
+<div class="cartitem" style="border:1px solid #ddd">
+
+<h3>📦 Order #${o.id}</h3>
+<p style="margin-top:10px"><b>Date:</b> ${o.date}</p>
+
+<hr style="margin:12px 0">
+
+<h3>Customer Details</h3>
+<p><b>Name:</b> ${o.customer}</p>
+<p><b>Mobile:</b> ${o.mobile}</p>
+<p><b>Address:</b> ${o.address}</p>
+<p><b>City:</b> ${o.city}</p>
+<p><b>PIN Code:</b> ${o.pin}</p>
+
+<hr style="margin:12px 0">
+
+<h3>Ordered Products</h3>
+${itemText}
+
+<hr style="margin:12px 0">
+
+<p><b>Payment:</b> ${o.payment}</p>
+<p class="price">Total: ₹${o.total}</p>
+<p><b>Status:</b> ${o.status}</p>
+
+<button class="btn" onclick="deleteOrder(${i})">DELETE ORDER</button>
+
+</div>
+`;
+});
+}
+
+function deleteOrder(i){
+if(confirm("Delete this order?")){
+orders.splice(i,1);
+saveData();
+renderOrders();
+}
+}
+
+updateCount();
+renderProducts();
+
+</script></body>
+</html>
